@@ -422,28 +422,30 @@ html::-webkit-scrollbar { display: none; }
   color: #e0e7ff;
 }
 .about-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(18rem, .8fr);
-  align-items: end;
-  gap: clamp(3rem, 8vw, 9rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2rem, 4vw, 3.5rem);
   min-height: 62svh;
-  padding: clamp(5rem, 10vw, 10rem) 5vw clamp(4rem, 7vw, 7rem);
+  padding: clamp(5rem, 10vw, 10rem) 5vw;
+  text-align: center;
 }
 .about-intro h1 {
   margin: 0;
   font-family: "Boska", serif;
-  font-size: clamp(4rem, 9vw, 6rem);
+  font-size: clamp(4.5rem, 10vw, 7rem);
   font-weight: 500;
   line-height: .84;
   letter-spacing: -.03em;
   text-transform: uppercase;
 }
 .about-intro p {
-  max-width: 65ch;
+  max-width: 58ch;
   margin: 0;
   font-family: "Supreme", sans-serif;
-  font-size: clamp(1.05rem, 1.45vw, 1.3rem);
-  line-height: 1.55;
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  line-height: 1.5;
   text-wrap: pretty;
 }
 .about-blocks { border-bottom: 1px solid currentColor; }
@@ -467,11 +469,11 @@ html::-webkit-scrollbar { display: none; }
   text-wrap: balance;
 }
 .about-block p {
-  max-width: 68ch;
+  max-width: 62ch;
   margin: 0;
   font-family: "Supreme", sans-serif;
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
-  line-height: 1.6;
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  line-height: 1.55;
   text-wrap: pretty;
 }
 .subpage-footer {
@@ -492,9 +494,7 @@ html::-webkit-scrollbar { display: none; }
   .contact-invitation > a { margin-top: 1rem; overflow-wrap: anywhere; }
   .contact-fields-row { grid-template-columns: 1fr; }
   .about-intro {
-    grid-template-columns: 1fr;
-    align-content: center;
-    min-height: 66svh;
+    min-height: 70svh;
     padding-inline: 6vw;
   }
   .about-intro p { max-width: 34rem; }
