@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubpageNav from '../components/SubpageNav.astro';
+
+const blocks = [
+  {
+    title: 'Lorem ipsum',
+    body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo sed arcu tincidunt posuere. Treść tej sekcji uzupełnimy później.',
+  },
+  {
+    title: 'Dolor sit amet',
+    body: 'Praesent commodo, sapien vitae consequat luctus, justo neque tincidunt erat, sed tempor augue nibh vitae libero. To miejsce na opis doświadczenia i podejścia.',
+  },
+  {
+    title: 'Consectetur',
+    body: 'Curabitur vel lacus non erat posuere consequat. Donec finibus, massa sed feugiat interdum, będzie później zawierać właściwą historię i specjalizacje.',
+  },
+];
+---
+
+<BaseLayout title="O mnie — Franciszek Wawrzeń" description="Kilka słów o Franciszku Wawrzeniu">
+  <main class="about-page">
+    <SubpageNav current="about" />
+    <header class="about-intro">
+      <h1>O mnie</h1>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pełną treść oraz właściwy opis uzupełnimy w kolejnym etapie.</p>
+    </header>
+    <section id="about-blocks" class="about-blocks" aria-label="Informacje o mnie">
+      {blocks.map((block) => (
+        <article class="about-block" tabindex="0">
+          <h2>{block.title}</h2>
+          <p>{block.body}</p>
+        </article>
+      ))}
+    </section>
+    <footer class="subpage-footer">
+      <span>Franciszek Wawrzeń</span>
+      <span>© {new Date().getFullYear()}</span>
+    </footer>
+  </main>
+</BaseLayout>

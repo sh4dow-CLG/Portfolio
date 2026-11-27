@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T01:06:46.9719930+01:00",
+  "title": "Design System: Franciszek Wawrzeń Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "pale-indigo": {
+        "role": "primary",
+        "displayName": "Pale Indigo",
+        "canonical": "#e0e7ff",
+        "tonalRamp": ["#1b1d29", "#2d3147", "#4b526f", "#737c9f", "#a3add0", "#cdd5ee", "#e0e7ff", "#f5f7ff"]
+      },
+      "near-black": {
+        "role": "neutral",
+        "displayName": "Near Black",
+        "canonical": "#141414",
+        "tonalRamp": ["#141414", "#2b2b2b", "#444444", "#646464", "#8a8a8a", "#b3b3b3", "#d8d8d8", "#f4f4f4"]
+      },
+      "contact-indigo": {
+        "role": "secondary",
+        "displayName": "Contact Indigo",
+        "canonical": "#535d7a",
+        "tonalRamp": ["#171a24", "#252a39", "#343b4e", "#535d7a", "#77829f", "#a1abc4", "#ccd3e5", "#f2f4fa"]
+      },
+      "footer-signature": {
+        "role": "neutral",
+        "displayName": "Footer Signature",
+        "canonical": "#cdd5f1",
+        "tonalRamp": ["#1e2230", "#343a4f", "#535b76", "#78829e", "#9fa9c5", "#cdd5f1", "#e3e8fa", "#f7f8ff"]
+      },
+      "footer-shadow": {
+        "role": "neutral",
+        "displayName": "Footer Shadow",
+        "canonical": "#858da9",
+        "tonalRamp": ["#1a1c25", "#2c3040", "#454a5e", "#63697f", "#858da9", "#aab1c7", "#d0d5e5", "#f2f4fa"]
+      },
+      "footer-highlight": {
+        "role": "neutral",
+        "displayName": "Footer Highlight",
+        "canonical": "#f8f9ff",
+        "tonalRamp": ["#1c1d22", "#303138", "#4d4f59", "#777983", "#a8aab2", "#d2d3da", "#f0f1f5", "#f8f9ff"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Major Boska section titles and broad editorial labels."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Boska headings within editorial information rows."
+      },
+      "title": {
+        "displayName": "Project Title",
+        "purpose": "Large Supreme project names in structured lists."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Supreme descriptions, supporting copy, and sustained reading."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Compact Supreme metadata, indices, and footer copy."
+      },
+      "hero-navigation": {
+        "displayName": "Hero Navigation",
+        "purpose": "Sentient links over the photographic home hero only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "contact-letterpress",
+        "value": "-1px -1px 1px rgb(255 255 255 / 86%), 1px 1px 1px rgb(44 51 73 / 32%), 0 2px 3px rgb(69 76 101 / 16%)",
+        "purpose": "Restrained relief on the centered contact address."
+      },
+      {
+        "name": "footer-emboss",
+        "value": "-1.5px -1.5px 1.25px rgb(74 82 108 / 72%), 1.5px 1.5px 1.25px rgb(255 255 255 / 92%), 0 2px 4px rgb(255 255 255 / 34%), 0 -2px 4px rgb(69 76 101 / 22%)",
+        "purpose": "Pressed/raised cool relief on the footer signature."
+      },
+      {
+        "name": "scroll-thumb-rest",
+        "value": "0 0 .65rem rgb(224 231 255 / 18%)",
+        "purpose": "Low indigo glow around the custom project scrollbar thumb."
+      },
+      {
+        "name": "scroll-thumb-active",
+        "value": "0 0 0 3px rgb(224 231 255 / 10%), 0 0 1rem rgb(224 231 255 / 34%)",
+        "purpose": "Expanded glow on project-list hover or focus-within."
+      }
+    ],
+    "motion": [
+      {
+        "name": "character-attract",
+        "value": "190ms cubic-bezier(0.22, 1.55, 0.36, 1)",
+        "purpose": "Elastic transform response for individual hero-navigation characters."
+      },
+      {
+        "name": "character-return",
+        "value": "390ms cubic-bezier(0.22, 1.55, 0.36, 1)",
+        "purpose": "Slower elastic return for individual hero-navigation characters."
+      },
+      {
+        "name": "row-inversion",
+        "value": "360ms cubic-bezier(.22,1,.36,1)",
+        "purpose": "Background and text-color inversion on project and about rows."
+      },
+      {
+        "name": "project-disclosure",
+        "value": "520ms cubic-bezier(.22,1,.36,1)",
+        "purpose": "Max-height and padding reveal for project descriptions; opacity uses 260ms ease."
+      },
+      {
+        "name": "project-arrow",
+        "value": "420ms cubic-bezier(.22,1,.36,1)",
+        "purpose": "Northeast arrow translation on project interaction."
+      },
+      {
+        "name": "portal-reveal",
+        "value": "880ms cubic-bezier(.16,1,.3,1)",
+        "purpose": "Circular clip-path expansion for home portal inversion."
+      },
+      {
+        "name": "portal-reveal-reduced",
+        "value": "320ms ease-out",
+        "purpose": "Shortened portal reveal when reduced motion is requested."
+      },
+      {
+        "name": "contact-attract",
+        "value": ".36s power3.out",
+        "purpose": "GSAP transform response for contact-address characters near the pointer."
+      },
+      {
+        "name": "contact-return",
+        "value": ".6s power3.out",
+        "purpose": "GSAP transform reset for contact-address characters after pointer leave."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile-max",
+        "value": "700px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Subpage Navigation",
+      "kind": "nav",
+      "refersTo": "subpage-navigation",
+      "description": "Two-ended portfolio navigation with a Boska nameplate and underlined active Supreme link.",
+      "html": "<nav class=\"ds-subnav\" aria-label=\"Główna nawigacja\"><a class=\"ds-subnav-brand\" href=\"#\">Franciszek Wawrzeń</a><div class=\"ds-subnav-links\"><a href=\"#\" aria-current=\"page\">O mnie</a><a href=\"#\">Kontakt</a></div></nav>",
+      "css": ".ds-subnav { display:flex; align-items:baseline; justify-content:space-between; gap:2rem; padding:1.5rem 5vw; color:#141414; font-family:Supreme,sans-serif; } .ds-subnav a { color:inherit; text-decoration:none; text-underline-offset:.35em; } .ds-subnav-brand { font-family:Boska,serif; font-size:clamp(1.35rem,2vw,2rem); } .ds-subnav-links { display:flex; gap:clamp(1.25rem,3vw,3rem); } .ds-subnav-links a { font-size:.95rem; } .ds-subnav-links a[aria-current=\"page\"] { text-decoration:underline; text-decoration-thickness:1px; } .ds-subnav a:focus-visible { outline:2px solid currentColor; outline-offset:.45rem; } @media (max-width:700px) { .ds-subnav { padding-inline:6vw; } .ds-subnav-brand { max-width:8rem; line-height:.9; } }"
+    },
+    {
+      "name": "Selected Project Row",
+      "kind": "custom",
+      "refersTo": "project-row",
+      "description": "Ruled project entry that inverts color, reveals a description, and moves its northeast arrow on interaction.",
+      "html": "<article class=\"ds-project-row\" tabindex=\"0\"><div class=\"ds-project-summary\"><h3><a href=\"#\">Komornik Chorzów</a></h3><p>Technologie / wkrótce</p><p class=\"ds-project-year\">2026</p><span class=\"ds-project-arrow\" aria-hidden=\"true\"><svg viewBox=\"0 0 32 32\" fill=\"none\"><path d=\"M7 25 25 7M11 7h14v14\" /></svg></span></div><div class=\"ds-project-description\"><p>Strona internetowa kancelarii komorniczej w Chorzowie.</p><span aria-hidden=\"true\">01</span></div></article>",
+      "css": ".ds-project-row { border-top:1px solid currentColor; outline:none; background:#141414; color:#e0e7ff; font-family:Supreme,sans-serif; transition:background-color 360ms cubic-bezier(.22,1,.36,1),color 360ms cubic-bezier(.22,1,.36,1); } .ds-project-summary { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(9rem,.6fr) 5rem 3rem; gap:2rem; align-items:center; min-height:9rem; padding:1.25rem; } .ds-project-summary h3 { margin:0; font-size:clamp(1.8rem,4vw,4rem); font-weight:500; line-height:1; letter-spacing:-.025em; } .ds-project-summary h3 a { color:inherit; text-decoration:none; } .ds-project-summary p { margin:0; font-size:1rem; } .ds-project-year { font-variant-numeric:tabular-nums; } .ds-project-arrow { width:2.5rem; height:2.5rem; justify-self:end; transition:transform 420ms cubic-bezier(.22,1,.36,1); } .ds-project-arrow svg { width:100%; height:100%; } .ds-project-arrow path { stroke:currentColor; stroke-width:1.4; stroke-linecap:square; stroke-linejoin:miter; } .ds-project-description { display:grid; grid-template-columns:minmax(0,42rem) auto; justify-content:space-between; gap:2rem; max-height:0; overflow:hidden; opacity:0; padding:0 1.25rem; transition:max-height 520ms cubic-bezier(.22,1,.36,1),opacity 260ms ease,padding 520ms cubic-bezier(.22,1,.36,1); } .ds-project-description p { margin:0; font-size:clamp(1.05rem,1.5vw,1.35rem); line-height:1.5; } .ds-project-description>span { align-self:end; font-size:.875rem; font-variant-numeric:tabular-nums; } .ds-project-row:hover,.ds-project-row:focus-within,.ds-project-row:focus-visible { background:#e0e7ff; color:#141414; } .ds-project-row:hover .ds-project-description,.ds-project-row:focus-within .ds-project-description,.ds-project-row:focus-visible .ds-project-description { max-height:12rem; opacity:1; padding-top:.5rem; padding-bottom:2rem; } .ds-project-row:hover .ds-project-arrow,.ds-project-row:focus-within .ds-project-arrow,.ds-project-row:focus-visible .ds-project-arrow { transform:translate(.35rem,-.35rem); } @media (max-width:700px) { .ds-project-summary { grid-template-columns:minmax(0,1fr) auto; gap:.6rem 1rem; padding-inline:.75rem; } .ds-project-summary h3 { grid-column:1/-1; } .ds-project-year { grid-column:1; } .ds-project-arrow { grid-column:2; grid-row:2/4; align-self:center; } .ds-project-description { grid-template-columns:1fr; padding-inline:.75rem; } .ds-project-description>span { display:none; } }"
+    },
+    {
+      "name": "Home Portal",
+      "kind": "custom",
+      "refersTo": "home-portal",
+      "description": "Large Boska destination link with a centered circular color-inversion reveal.",
+      "html": "<a class=\"ds-home-portal\" href=\"#\"><span>O mnie</span><span class=\"ds-home-portal-inverse\" aria-hidden=\"true\"><span>O mnie</span></span></a>",
+      "css": ".ds-home-portal { position:relative; display:flex; align-items:center; min-height:20rem; padding:5vw; isolation:isolate; overflow:hidden; background:#e0e7ff; color:#141414; font-family:Boska,serif; text-decoration:none; } .ds-home-portal>span:first-child,.ds-home-portal-inverse>span { display:inline-block; font-size:clamp(4rem,10vw,9rem); font-weight:500; line-height:.82; letter-spacing:-.03em; text-transform:uppercase; } .ds-home-portal-inverse { position:absolute; inset:0; z-index:1; display:flex; align-items:center; padding:5vw; background:#141414; color:#e0e7ff; pointer-events:none; clip-path:circle(0% at 50% 50%); transition:clip-path 880ms cubic-bezier(.16,1,.3,1); } .ds-home-portal:hover .ds-home-portal-inverse,.ds-home-portal:focus-visible .ds-home-portal-inverse { clip-path:circle(86% at 50% 50%); } .ds-home-portal:focus-visible { outline:2px solid #141414; outline-offset:-6px; } @media (max-width:700px) { .ds-home-portal { min-height:15rem; padding:8vw 6vw; } .ds-home-portal-inverse { padding:8vw 6vw; } .ds-home-portal>span:first-child,.ds-home-portal-inverse>span { font-size:clamp(3.7rem,18vw,6rem); } } @media (prefers-reduced-motion:reduce) { .ds-home-portal-inverse { transition-duration:320ms; transition-timing-function:ease-out; } }"
+    },
+    {
+      "name": "Contact Email Link",
+      "kind": "custom",
+      "refersTo": "contact-email",
+      "description": "Centered Boska mail link with cool letterpress relief and transform-only character motion.",
+      "html": "<a class=\"ds-contact-email\" href=\"mailto:franciszekwawrzen08@gmail.com\">franciszekwawrzen08@gmail.com</a>",
+      "css": ".ds-contact-email { display:flex; white-space:nowrap; color:#535d7a; font-family:Boska,serif; font-size:clamp(1.45rem,4.8vw,5.4rem); font-weight:600; line-height:.9; letter-spacing:-.025em; text-decoration:none; text-shadow:-1px -1px 1px rgb(255 255 255 / 86%),1px 1px 1px rgb(44 51 73 / 32%),0 2px 3px rgb(69 76 101 / 16%); } .ds-contact-email:focus-visible { outline:2px solid currentColor; outline-offset:.45rem; } @media (max-width:700px) { .ds-contact-email { font-size:clamp(1.16rem,5.35vw,1.55rem); } }"
+    },
+    {
+      "name": "About Information Row",
+      "kind": "custom",
+      "refersTo": "about-information-row",
+      "description": "Bordered Boska/Supreme information row that inverts the two core colors on hover or keyboard focus.",
+      "html": "<article class=\"ds-about-row\" tabindex=\"0\"><h2>Lorem ipsum</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></article>",
+      "css": ".ds-about-row { display:grid; grid-template-columns:minmax(14rem,.75fr) minmax(0,1.25fr); gap:clamp(2rem,8vw,10rem); align-items:center; min-height:clamp(15rem,26vw,25rem); padding:clamp(3rem,6vw,6rem) 5vw; border-top:1px solid currentColor; outline:none; background:#141414; color:#e0e7ff; transition:background-color 360ms cubic-bezier(.22,1,.36,1),color 360ms cubic-bezier(.22,1,.36,1); } .ds-about-row:hover,.ds-about-row:focus-visible { background:#e0e7ff; color:#141414; } .ds-about-row h2 { margin:0; font-family:Boska,serif; font-size:clamp(2.75rem,6vw,6rem); font-weight:500; line-height:.9; letter-spacing:-.025em; text-wrap:balance; } .ds-about-row p { max-width:64ch; margin:0; font-family:Supreme,sans-serif; font-size:clamp(1rem,1.5vw,1.25rem); line-height:1.6; text-wrap:pretty; } @media (max-width:700px) { .ds-about-row { grid-template-columns:1fr; align-content:center; gap:2rem; min-height:24rem; padding-inline:6vw; } } @media (prefers-reduced-motion:reduce) { .ds-about-row { transition-duration:180ms; } }"
+    },
+    {
+      "name": "Footer Signature",
+      "kind": "custom",
+      "refersTo": "footer-signature",
+      "description": "Oversized centered Boska signature with restrained cool embossed relief.",
+      "html": "<p class=\"ds-footer-signature\">Franciszek Wawrzeń</p>",
+      "css": ".ds-footer-signature { margin:0; padding:4rem 5vw; background:#e0e7ff; color:#cdd5f1; font-family:Boska,serif; font-size:clamp(4rem,10.6vw,10rem); font-weight:600; line-height:.82; letter-spacing:-.03em; text-align:center; text-shadow:-1.5px -1.5px 1.25px rgb(74 82 108 / 72%),1.5px 1.5px 1.25px rgb(255 255 255 / 92%),0 2px 4px rgb(255 255 255 / 34%),0 -2px 4px rgb(69 76 101 / 22%); } @media (max-width:700px) { .ds-footer-signature { padding-inline:6vw; font-size:clamp(3.25rem,15vw,6rem); } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Elegant Swiss Folio",
+    "overview": "The system is an elegant Swiss-style portfolio with an editorial rather than utilitarian voice. Broad Boska letterforms establish identity and pace, while Supreme keeps project details, navigation, and longer copy clear. Expansive negative space, full-bleed sections, fine rules, and a restrained pale-indigo/near-black palette let the work and typography carry the composition.\n\nInteraction is expressed by inversion, clipping, and local letter movement rather than by adding decorative UI. Motion is smooth and physically responsive, but it remains visual: transforms, opacity, clip paths, and color changes must not displace surrounding layout.",
+    "keyCharacteristics": [
+      "Broad Boska editorial display type paired with Supreme body copy.",
+      "Two-tone pale-indigo/near-black contrast with deliberate inversion.",
+      "Flat Swiss grids organized by fine rules and generous negative space.",
+      "Smooth transform, clip, and color motion that never shifts layout."
+    ],
+    "rules": [
+      {
+        "name": "The Inversion Rule",
+        "body": "Interactive rows and portal reveals swap Pale Indigo and Near Black instead of introducing a third interaction color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Voice Rule",
+        "body": "Boska carries expressive identity and scale; Supreme carries body copy, metadata, and interface clarity. Sentient remains a localized hero-navigation accent.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Structural surfaces remain flat and border-led; relief is reserved for the contact address, footer signature, and scroll thumb.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep Pale Indigo and Near Black as the dominant surface/ink pair and use inversion for interactive emphasis.",
+      "Do use Boska for expressive names and headings, and Supreme for sustained reading, project details, and metadata.",
+      "Do preserve full-bleed sections, fine rules, broad type, and generous negative space as the core Swiss editorial grammar.",
+      "Do honor keyboard focus and reduced-motion treatments alongside pointer interactions."
+    ],
+    "donts": [
+      "Don't introduce rounded cards or pill controls; the only pill-shaped element in the incumbent system is the project scrollbar thumb.",
+      "Don't use Boska for paragraphs or metadata; keep sustained reading and interface copy in Supreme.",
+      "Don't animate dimensions or document flow. Use transforms, opacity, clip paths, and color so motion does not shift layout.",
+      "Don't add ornamental color beyond supporting tonal relief; the palette stays restrained."
+    ]
+  }
+}

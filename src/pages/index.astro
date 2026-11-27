@@ -5,6 +5,10 @@ import { Image } from 'astro:assets';
 import background from '../assets/background.jpg';
 import boskaFont from '../assets/fonts/Boska-Variable.woff2?url';
 
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
 ---
 
 <BaseLayout title="Portfolio" fontPreload={boskaFont}>
@@ -12,9 +16,8 @@ import boskaFont from '../assets/fonts/Boska-Variable.woff2?url';
     <section id="hero" class="relative min-h-svh overflow-hidden bg-indigo-100">
       <!-- Warstwa nad zdjęciem pozwala napisom odbierać ruch kursora. -->
       <div id="header" class="relative z-20 flex items-end justify-between ml-[5vw] mr-[5vw]">
-        <h2 class="header-item z-10 font-sentient text-[4vh] text-indigo-100">O mnie</h2>
-        <h2 class="header-item z-10 font-sentient text-[4vh] text-indigo-100">Kontakt</h2>
-        <h2 class="header-item z-10 font-sentient text-[4vh] text-indigo-100">Projekty</h2>
+        <a href={`${base}about/`} class="header-item z-10 font-sentient text-[4vh] text-indigo-100 no-underline">O mnie</a>
+        <a href={`${base}contact/`} class="header-item z-10 font-sentient text-[4vh] text-indigo-100 no-underline">Kontakt</a>
       </div>
       <Image
         src={background}
@@ -45,5 +48,20 @@ import boskaFont from '../assets/fonts/Boska-Variable.woff2?url';
       </div>
     </section>
     <ProjectBoxes />
+    <div class="projects-to-portals" aria-hidden="true"></div>
+    <section id="dalej" class="home-portals" aria-label="O mnie i kontakt">
+      <a href={`${base}about/`} class="home-portal home-portal-about">
+        <span>O mnie</span>
+        <div class="home-portal-inverse" aria-hidden="true"><span>O mnie</span></div>
+      </a>
+      <a href={`${base}contact/`} class="home-portal home-portal-contact">
+        <span>Kontakt</span>
+        <div class="home-portal-inverse" aria-hidden="true"><span>Kontakt</span></div>
+      </a>
+    </section>
   </main>
+  <footer class="minimal-footer">
+    <p class="footer-signature">Franciszek Wawrzeń</p>
+    <p class="footer-meta">© {new Date().getFullYear()} All rights reserved</p>
+  </footer>
 </BaseLayout>

@@ -1,40 +1,55 @@
 ---
-// POCZĄTEK: dane — zmień 16, żeby ustawić liczbę boksów.
-const boxes = Array.from({ length: 16 }, (_, index) => index + 1);
-// KONIEC: dane
----
+const projects = [
+  { title: 'Komornik Chorzów', stack: 'Technologie / wkrótce', year: '2026', description: 'Strona internetowa kancelarii komorniczej w Chorzowie. Szczegóły projektu i wykorzystane technologie zostaną uzupełnione wkrótce.', href: 'https://komornik.chorzow.pl' },
+  { title: 'Projekt — 02', stack: 'Technologie / wkrótce', year: '2026', description: 'Miejsce na kolejny wybrany projekt oraz jego krótkie studium przypadku.' },
+  { title: 'Projekt — 03', stack: 'Technologie / wkrótce', year: '2026', description: 'Miejsce na następny projekt, opis procesu oraz końcowy rezultat.' },
+];
 
-<!-- POCZĄTEK: sekcja pod zdjęciem -->
-<section
-  id="Projects"
-  aria-label="Projekty"
-  class="project-section flex min-h-svh items-center bg-[#141414] py-16"
->
-  <!-- POCZĄTEK: okno galerii — pasek jest ukryty, ruchem steruje scroll strony -->
-  <div
-    role="region"
-    aria-label="Przewijana galeria projektów"
-    tabindex="0"
-    data-project-viewport
-    aria-describedby="project-scroll-help"
-    class="project-viewport w-full overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-200"
-  >
-    <p id="project-scroll-help" class="sr-only">
-      Przewijaj stronę, aby przesuwać boksy. Po ustawieniu fokusu możesz też używać
-      strzałek w lewo i w prawo oraz klawiszy Home i End.
-    </p>
-    <!-- POCZĄTEK: jeden rząd boksów -->
-    <div data-project-track class="mx-auto flex w-max min-w-full justify-center gap-3 px-6 py-4 sm:gap-4 sm:px-12">
-      {boxes.map((number) => (
-        <div
-          data-project-box={number}
-          aria-hidden="true"
-          class="h-[clamp(20rem,52svh,36rem)] w-[clamp(6rem,10vw,11rem)] shrink-0 border border-white/10 bg-zinc-800"
-        ></div>
-      ))}
-    </div>
-    <!-- KONIEC: jeden rząd boksów -->
+const isScrollable = projects.length > 4;
+
+---
+<section id="Projects" class="selected-projects" aria-labelledby="selected-projects-title">
+  <div class="selected-projects-heading"><h2 id="selected-projects-title">Projekty</h2></div>
+  <div class:list={['project-list-shell', { 'project-list-shell-scrollable': isScrollable }]}>
+  <div class:list={['project-list', { 'project-list-scrollable': isScrollable }]} data-project-scroll={isScrollable ? '' : undefined}>
+    {projects.map((project, index) => (
+      <article class="project-entry" tabindex="0">
+        <div class="project-summary">
+          <h3>{project.href ? <a href={project.href} target="_blank" rel="noopener noreferrer">{project.title}</a> : project.title}</h3>
+          <p class="project-stack">{project.stack}</p><p class="project-year">{project.year}</p>
+          <span class:list={['project-arrow', { 'project-arrow-muted': !project.href }]} aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 25 25 7M11 7h14v14" /></svg></span>
+        </div>
+        <div class="project-description"><p>{project.description}</p><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span></div>
+      </article>
+    ))}
   </div>
-  <!-- KONIEC: obszar przewijany -->
+  {isScrollable && (
+    <div class="project-scroll-track" aria-hidden="true">
+      <span class="project-scroll-thumb" data-project-scroll-thumb></span>
+    </div>
+  )}
+  </div>
 </section>
-<!-- KONIEC: sekcja pod zdjęciem -->
+
+<script>
+  const scrollLists = document.querySelectorAll<HTMLElement>('[data-project-scroll]');
+
+  scrollLists.forEach((list) => {
+    const shell = list.closest<HTMLElement>('.project-list-shell');
+    const thumb = shell?.querySelector<HTMLElement>('[data-project-scroll-thumb]');
+    const track = shell?.querySelector<HTMLElement>('.project-scroll-track');
+
+    if (!shell || !thumb || !track) return;
+
+    const updateThumb = () => {
+      const range = list.scrollHeight - list.clientHeight;
+      const progress = range > 0 ? list.scrollTop / range : 0;
+      const travel = Math.max(0, track.clientHeight - thumb.offsetHeight);
+      thumb.style.transform = `translate3d(-50%, ${progress * travel}px, 0)`;
+    };
+
+    list.addEventListener('scroll', updateThumb, { passive: true });
+    window.addEventListener('resize', updateThumb, { passive: true });
+    updateThumb();
+  });
+</script>

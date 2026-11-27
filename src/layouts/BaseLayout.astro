@@ -44,7 +44,6 @@ const {
       import Lenis from 'lenis';
       import { gsap } from 'gsap';
       import { ScrollTrigger } from 'gsap/ScrollTrigger';
-      import { initProjectScroll } from '../scripts/project-scroll';
 
       gsap.registerPlugin(ScrollTrigger);
 
@@ -125,10 +124,6 @@ const {
             0
           );
         }
-
-        // POCZĄTEK: karuzela projektów — korzysta z istniejącego Lenisa.
-        const cleanupProjectScroll = initProjectScroll(lenis);
-        // KONIEC: karuzela projektów
 
         // ==========================================
         // LETTER MAGNET — SOFT SNAP
@@ -433,8 +428,6 @@ const {
         if (import.meta.hot) {
           import.meta.hot.dispose(() => {
             active = false;
-
-            cleanupProjectScroll();
 
             magnetCleanups.forEach((cleanup) => {
               cleanup();
