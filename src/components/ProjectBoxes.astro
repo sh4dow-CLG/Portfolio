@@ -3,6 +3,11 @@ const projects = [
   { title: 'Komornik Chorzów', stack: 'Technologie / wkrótce', year: '2026', description: 'Strona internetowa kancelarii komorniczej w Chorzowie. Szczegóły projektu i wykorzystane technologie zostaną uzupełnione wkrótce.', href: 'https://komornik.chorzow.pl' },
   { title: 'Projekt — 02', stack: 'Technologie / wkrótce', year: '2026', description: 'Miejsce na kolejny wybrany projekt oraz jego krótkie studium przypadku.' },
   { title: 'Projekt — 03', stack: 'Technologie / wkrótce', year: '2026', description: 'Miejsce na następny projekt, opis procesu oraz końcowy rezultat.' },
+  { title: 'Projekt — 04', stack: 'Technologie / wkrótce', year: '—', description: 'Pusty slot przygotowany pod przyszłą realizację.' },
+  { title: 'Projekt — 05', stack: 'Technologie / wkrótce', year: '—', description: 'Pusty slot przygotowany pod przyszłą realizację.' },
+  { title: 'Projekt — 06', stack: 'Technologie / wkrótce', year: '—', description: 'Pusty slot przygotowany pod przyszłą realizację.' },
+  { title: 'Projekt — 07', stack: 'Technologie / wkrótce', year: '—', description: 'Pusty slot przygotowany pod przyszłą realizację.' },
+  { title: 'Projekt — 08', stack: 'Technologie / wkrótce', year: '—', description: 'Pusty slot przygotowany pod przyszłą realizację.' },
 ];
 
 const isScrollable = projects.length > 4;
@@ -12,16 +17,25 @@ const isScrollable = projects.length > 4;
   <div class="selected-projects-heading"><h2 id="selected-projects-title">Projekty</h2></div>
   <div class:list={['project-list-shell', { 'project-list-shell-scrollable': isScrollable }]}>
   <div class:list={['project-list', { 'project-list-scrollable': isScrollable }]} data-project-scroll={isScrollable ? '' : undefined}>
-    {projects.map((project, index) => (
-      <article class="project-entry" tabindex="0">
+    {projects.map((project, index) => {
+      const Tag = project.href ? 'a' : 'article';
+      return (
+      <Tag
+        class:list={['project-entry', { 'project-entry-link': project.href, 'project-entry-placeholder': !project.href }]}
+        href={project.href}
+        target={project.href ? '_blank' : undefined}
+        rel={project.href ? 'noopener noreferrer' : undefined}
+        tabindex={project.href ? undefined : 0}
+        aria-label={project.href ? `${project.title} — otwórz projekt w nowej karcie` : `${project.title} — miejsce na przyszły projekt`}
+      >
         <div class="project-summary">
-          <h3>{project.href ? <a href={project.href} target="_blank" rel="noopener noreferrer">{project.title}</a> : project.title}</h3>
+          <h3>{project.title}</h3>
           <p class="project-stack">{project.stack}</p><p class="project-year">{project.year}</p>
           <span class:list={['project-arrow', { 'project-arrow-muted': !project.href }]} aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 25 25 7M11 7h14v14" /></svg></span>
         </div>
         <div class="project-description"><p>{project.description}</p><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span></div>
-      </article>
-    ))}
+      </Tag>
+    )})}
   </div>
   {isScrollable && (
     <div class="project-scroll-track" aria-hidden="true">
