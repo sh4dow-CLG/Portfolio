@@ -1,20 +1,44 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SubpageNav from '../components/SubpageNav.astro';
-
-const email = 'franciszekwawrzen08@gmail.com';
+import SiteHeader from '../components/SiteHeader.astro';
 ---
 
 <BaseLayout title="Kontakt — Franciszek Wawrzeń" description="Kontakt z Franciszkiem Wawrzeniem">
   <main class="contact-page">
-    <SubpageNav current="contact" />
+    <SiteHeader current="contact" tone="dark" />
     <section class="contact-stage" aria-labelledby="contact-title">
-      <h1 id="contact-title" class="sr-only">Kontakt</h1>
-      <a class="contact-email" href={`mailto:${email}`} aria-label={`Napisz na ${email}`}>
-        {Array.from(email).map((character) => (
-          <span class="contact-email-char" aria-hidden="true">{character}</span>
-        ))}
-      </a>
+      <div class="contact-panel">
+        <div class="contact-invitation">
+          <p class="contact-label">Kontakt</p>
+          <h1 id="contact-title">Zostawmy<br />pierwszy ślad.</h1>
+          <p>Masz pomysł, pytanie albo projekt? Napisz kilka słów — odpowiem konkretnie, bez zbędnych formalności.</p>
+          <a href="mailto:franciszekwawrzen08@gmail.com">franciszekwawrzen08@gmail.com</a>
+        </div>
+
+        <form class="contact-form" data-contact-form>
+          <h2>Napisz do mnie</h2>
+          <div class="contact-fields-row">
+            <label>
+              <span>Imię</span>
+              <input name="name" type="text" autocomplete="name" required />
+            </label>
+            <label>
+              <span>Adres e-mail</span>
+              <input name="email" type="email" autocomplete="email" required />
+            </label>
+          </div>
+          <label>
+            <span>Temat</span>
+            <input name="subject" type="text" required />
+          </label>
+          <label>
+            <span>Wiadomość</span>
+            <textarea name="message" rows="4" required></textarea>
+          </label>
+          <button type="submit">Wyślij wiadomość</button>
+          <p class="contact-form-note" aria-live="polite">Po wysłaniu otworzy się Twój program pocztowy.</p>
+        </form>
+      </div>
     </section>
   </main>
   <footer class="minimal-footer">
@@ -23,62 +47,20 @@ const email = 'franciszekwawrzen08@gmail.com';
   </footer>
 
   <script>
-    import { gsap } from 'gsap';
+    const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
 
-    const stage = document.querySelector<HTMLElement>('.contact-stage');
-    const letters = Array.from(document.querySelectorAll<HTMLElement>('.contact-email-char'));
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
 
-    if (stage && letters.length && finePointer && !reducedMotion) {
-      let pointerX = 0;
-      let pointerY = 0;
-      let frame = 0;
+      const data = new FormData(form);
+      const name = String(data.get('name') ?? '');
+      const email = String(data.get('email') ?? '');
+      const subject = String(data.get('subject') ?? 'Wiadomość z portfolio');
+      const message = String(data.get('message') ?? '');
+      const body = `${message}\n\n—\n${name}\n${email}`;
 
-      const update = () => {
-        frame = 0;
-
-        letters.forEach((letter) => {
-          const bounds = letter.getBoundingClientRect();
-          const dx = pointerX - (bounds.left + bounds.width / 2);
-          const dy = pointerY - (bounds.top + bounds.height / 2);
-          const distance = Math.hypot(dx, dy);
-          const proximity = Math.max(0, 1 - distance / 220);
-          const influence = proximity * proximity * (3 - 2 * proximity);
-
-          gsap.to(letter, {
-            x: dx * .16 * influence,
-            y: dy * .14 * influence,
-            rotation: dx * .018 * influence,
-            scale: 1 + .08 * influence,
-            duration: .36,
-            ease: 'power3.out',
-            overwrite: 'auto',
-          });
-        });
-      };
-
-      stage.addEventListener('pointermove', (event) => {
-        pointerX = event.clientX;
-        pointerY = event.clientY;
-
-        if (!frame) frame = requestAnimationFrame(update);
-      });
-
-      stage.addEventListener('pointerleave', () => {
-        if (frame) cancelAnimationFrame(frame);
-        frame = 0;
-        gsap.to(letters, {
-          x: 0,
-          y: 0,
-          rotation: 0,
-          scale: 1,
-          duration: .6,
-          stagger: .008,
-          ease: 'power3.out',
-          overwrite: 'auto',
-        });
-      });
-    }
+      window.location.href = `mailto:franciszekwawrzen08@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
   </script>
 </BaseLayout>

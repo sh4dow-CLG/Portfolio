@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SubpageNav from '../components/SubpageNav.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 
 const blocks = [
   {
@@ -20,7 +20,7 @@ const blocks = [
 
 <BaseLayout title="O mnie — Franciszek Wawrzeń" description="Kilka słów o Franciszku Wawrzeniu">
   <main class="about-page">
-    <SubpageNav current="about" />
+    <SiteHeader current="about" tone="light" />
     <header class="about-intro">
       <h1>O mnie</h1>
       <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pełną treść oraz właściwy opis uzupełnimy w kolejnym etapie.</p>
