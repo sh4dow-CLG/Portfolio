@@ -4,16 +4,16 @@ import SiteHeader from '../components/SiteHeader.astro';
 
 const blocks = [
   {
-    title: 'Lorem ipsum',
-    body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo sed arcu tincidunt posuere. Treść tej sekcji uzupełnimy później.',
+    title: 'Podejście',
+    body: 'W swojej pracy cenię możliwość eksperymentowania, odkrywania nowych rozwiązań i obserwowania własnego postępu. Do realizowanych projektów podchodzę ze spokojem, cierpliwością i starannością. Zależy mi na zachowaniu indywidualnego charakteru twórczości cyfrowej, szczególnie w czasach powszechnego wykorzystywania generatywnej sztucznej inteligencji.',
   },
   {
-    title: 'Dolor sit amet',
-    body: 'Praesent commodo, sapien vitae consequat luctus, justo neque tincidunt erat, sed tempor augue nibh vitae libero. To miejsce na opis doświadczenia i podejścia.',
+    title: 'Poza ekranem',
+    body: 'Poza programowaniem dużą część mojego życia stanowi muzyka. Od dwóch lat gram na gitarze elektrycznej, a szczególne miejsce w moich zainteresowaniach zajmują amerykański midwest emo, screamo i post-hardcore. Do moich ulubionych zespołów należą Title Fight oraz polski Tides From Nebula. Interesuję się również fotografią, estetyką liminal spaces, projektowaniem wnętrz i gram półprofesjonalnie w Valoranta.',
   },
   {
-    title: 'Consectetur',
-    body: 'Curabitur vel lacus non erat posuere consequat. Donec finibus, massa sed feugiat interdum, będzie później zawierać właściwą historię i specjalizacje.',
+    title: 'Co dalej',
+    body: 'Obecnie jestem otwarty na nowe doświadczenia zawodowe, staże oraz kreatywne formy współpracy. Chętnie angażuję się w projekty, które pozwalają mi rozwijać swoje umiejętności, poznawać nowych ludzi i realizować interesujące pomysły.',
   },
 ];
 ---
@@ -23,11 +23,11 @@ const blocks = [
     <SiteHeader current="about" tone="light" />
     <header class="about-intro">
       <h1>O mnie</h1>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pełną treść oraz właściwy opis uzupełnimy w kolejnym etapie.</p>
+      <p>Mam 18 lat i zajmuję się creative developmentem. Moje zainteresowania obejmują projektowanie cyfrowe, programowanie stron internetowych, modelowanie 3D oraz tworzenie gier. Jestem również współzałożycielem wwweavers – niezależnego studia cyfrowego, które rozwijam z dużym zaangażowaniem.</p>
     </header>
     <section id="about-blocks" class="about-blocks" aria-label="Informacje o mnie">
       {blocks.map((block) => (
-        <article class="about-block" tabindex="0">
+        <article class="about-block">
           <h2>{block.title}</h2>
           <p>{block.body}</p>
         </article>
