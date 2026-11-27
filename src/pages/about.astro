@@ -38,4 +38,44 @@ const blocks = [
     <p class="footer-signature">Franciszek Wawrzeń</p>
     <p class="footer-meta">© {new Date().getFullYear()} All rights reserved</p>
   </footer>
+
+  <script>
+    import { gsap } from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const motion = gsap.matchMedia();
+
+    motion.add('(prefers-reduced-motion: no-preference)', () => {
+      const sections = document.querySelectorAll<HTMLElement>('.about-intro, .about-block');
+
+      sections.forEach((section) => {
+        const title = section.querySelector<HTMLElement>('h1, h2');
+        const description = section.querySelector<HTMLElement>('p');
+        if (!title || !description) return;
+
+        // Treść pozostaje widoczna w CSS i przy wyłączonym JavaScript.
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 92%',
+            end: 'bottom 8%',
+            scrub: 0.35,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        timeline
+          .fromTo(title, { opacity: 0.28, y: 12 }, { opacity: 1, y: 0, duration: 0.13, ease: 'none', immediateRender: false }, 0)
+          .fromTo(description, { opacity: 0.28, y: 8 }, { opacity: 1, y: 0, duration: 0.13, ease: 'none', immediateRender: false }, 0.04)
+          .to({}, { duration: 0.66 })
+          .to([title, description], { opacity: 0.28, y: -8, duration: 0.13, ease: 'none' });
+      });
+    });
+
+    if (import.meta.hot) {
+      import.meta.hot.dispose(() => motion.revert());
+    }
+  </script>
 </BaseLayout>
