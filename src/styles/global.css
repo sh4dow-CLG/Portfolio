@@ -319,18 +319,18 @@ html::-webkit-scrollbar { display: none; }
 .contact-stage {
   display: grid;
   place-items: center;
-  padding: clamp(4rem, 8vw, 8rem) 5vw;
+  padding: clamp(3rem, 6vw, 7rem) clamp(1rem, 4vw, 5rem);
 }
 .contact-panel {
   display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-  width: min(100%, 78rem);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  width: min(100%, 108rem);
   border: 1px solid #141414;
   background: #141414;
   color: #e0e7ff;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 8%), 0 32px 72px rgb(0 0 0 / 10%);
 }
 .contact-invitation {
-  container-type: inline-size;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -349,7 +349,7 @@ html::-webkit-scrollbar { display: none; }
 .contact-invitation h1 {
   margin: 0;
   font-family: "Boska", serif;
-  font-size: clamp(2.4rem, 8cqw, 4.75rem);
+  font-size: clamp(3rem, 5vw, 6rem);
   font-weight: 550;
   line-height: 1;
   letter-spacing: -.03em;
@@ -372,6 +372,7 @@ html::-webkit-scrollbar { display: none; }
 .contact-form {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   gap: 1.75rem;
   padding: clamp(2rem, 4.5vw, 4.5rem);
   font-family: "Supreme", sans-serif;
@@ -401,6 +402,10 @@ html::-webkit-scrollbar { display: none; }
   font: inherit;
   outline: none;
   resize: vertical;
+  -webkit-user-select: text;
+  user-select: text;
+  pointer-events: auto;
+  cursor: text;
 }
 .contact-form input:focus,
 .contact-form textarea:focus { border-bottom-color: #e0e7ff; box-shadow: 0 2px 0 #e0e7ff; }
@@ -419,9 +424,13 @@ html::-webkit-scrollbar { display: none; }
 .contact-form button:focus-visible { outline: 2px solid #e0e7ff; outline-offset: .3rem; }
 .contact-form-note { margin: -.75rem 0 0; font-size: .75rem; opacity: .72; }
 
-@media (max-width: 950px) {
+@media (max-width: 900px) {
   .contact-panel { grid-template-columns: 1fr; }
-  .contact-invitation h1 { font-size: clamp(2.4rem, 8cqw, 4.75rem); }
+  .contact-invitation h1 { font-size: clamp(2.5rem, 8vw, 4.75rem); }
+}
+
+@media (max-width: 360px) {
+  .site-header { gap: .4rem; padding-inline: 4vw; font-size: 1rem; }
 }
 
 .about-page {
@@ -501,6 +510,7 @@ html::-webkit-scrollbar { display: none; }
   .contact-label { margin-bottom: 3rem; }
   .contact-invitation > a { margin-top: 1rem; overflow-wrap: anywhere; }
   .contact-fields-row { grid-template-columns: 1fr; }
+  .contact-invitation h1 { font-size: clamp(2.4rem, 8vw, 3.75rem); }
   .about-intro {
     min-height: 70svh;
     padding-inline: 6vw;
