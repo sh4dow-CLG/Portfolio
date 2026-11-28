@@ -6,7 +6,16 @@ export const GET: APIRoute = ({ site }) => {
     : `${import.meta.env.BASE_URL}/`;
   const sitemap = new URL(`${base}sitemap.xml`, site);
 
-  return new Response(`User-agent: *\nAllow: /\nSitemap: ${sitemap.href}\n`, {
+  const robots = `User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: ${sitemap.href}
+`;
+
+  return new Response(robots, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
 };

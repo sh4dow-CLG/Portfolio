@@ -2,17 +2,23 @@
 ---
 import '../styles/global.css';
 import 'lenis/dist/lenis.css';
+import { getImage } from 'astro:assets';
+import socialCover from '../assets/background.jpg';
 
 interface Props {
   title: string;
   description?: string;
   fontPreload?: string;
+  pageType?: 'WebPage' | 'ProfilePage' | 'ContactPage';
+  additionalStructuredData?: Record<string, unknown>[];
 }
 
 const {
   title,
   description = 'Portfolio Franciszka Wawrzenia — creative developera zajmującego się projektowaniem cyfrowym, stronami internetowymi, grafiką 3D i tworzeniem gier.',
   fontPreload,
+  pageType = 'WebPage',
+  additionalStructuredData = [],
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.endsWith('/')
@@ -20,15 +26,67 @@ const base = import.meta.env.BASE_URL.endsWith('/')
   : `${import.meta.env.BASE_URL}/`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const homeURL = new URL(base, Astro.site);
-const structuredData = {
-  '@context': 'https://schema.org',
+const personID = `${homeURL.href}#person`;
+const websiteID = `${homeURL.href}#website`;
+const organizationID = 'https://wwweavers.com/#organization';
+const optimizedSocialCover = await getImage({
+  src: socialCover,
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  format: 'jpg',
+  quality: 80,
+});
+const socialImagePath = optimizedSocialCover.src.startsWith(base)
+  ? optimizedSocialCover.src
+  : `${base}${optimizedSocialCover.src.replace(/^\//, '')}`;
+const socialImageURL = new URL(socialImagePath, Astro.site);
+const person = {
   '@type': 'Person',
+  '@id': personID,
   name: 'Franciszek Wawrzeń',
   url: homeURL.href,
   email: 'mailto:franciszekwawrzen08@gmail.com',
   jobTitle: 'Creative Developer',
-  description,
+  description: 'Creative developer zajmujący się projektowaniem cyfrowym, tworzeniem stron internetowych, modelowaniem 3D i tworzeniem gier.',
   knowsAbout: ['Web development', 'Digital design', '3D modeling', 'Game development'],
+  sameAs: ['https://github.com/sh4dow-CLG', 'https://wwweavers.com'],
+  worksFor: { '@id': organizationID },
+};
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': websiteID,
+      url: homeURL.href,
+      name: 'Franciszek Wawrzeń',
+      description: 'Portfolio Franciszka Wawrzenia, creative developera.',
+      inLanguage: 'pl-PL',
+      publisher: { '@id': personID },
+    },
+    person,
+    {
+      '@type': 'Organization',
+      '@id': organizationID,
+      name: 'wwweavers',
+      url: 'https://wwweavers.com',
+      founder: { '@id': personID },
+    },
+    {
+      '@type': pageType,
+      '@id': `${canonicalURL.href}#webpage`,
+      url: canonicalURL.href,
+      name: title,
+      description,
+      inLanguage: 'pl-PL',
+      isPartOf: { '@id': websiteID },
+      ...(pageType === 'ProfilePage'
+        ? { mainEntity: { '@id': personID } }
+        : { about: { '@id': personID } }),
+    },
+    ...additionalStructuredData,
+  ],
 };
 ---
 
@@ -39,9 +97,11 @@ const structuredData = {
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     <meta name="author" content="Franciszek Wawrzeń" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang="pl" href={canonicalURL} />
+    <link rel="alternate" hreflang="x-default" href={canonicalURL} />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
 
     <meta property="og:type" content="website" />
@@ -50,10 +110,16 @@ const structuredData = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={socialImageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ośnieżone góry na tle niebieskiego nieba — portfolio Franciszka Wawrzenia" />
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageURL} />
+    <meta name="twitter:image:alt" content="Ośnieżone góry na tle niebieskiego nieba — portfolio Franciszka Wawrzenia" />
 
     {fontPreload && (
       <link

@@ -10,12 +10,55 @@ const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
 
+const projectsStructuredData = {
+  '@type': 'ItemList',
+  name: 'Projekty Franciszka Wawrzenia',
+  numberOfItems: 3,
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      item: {
+        '@type': 'CreativeWork',
+        name: 'Komornik Chorzów',
+        url: 'https://komornik.chorzow.pl',
+        description: 'Responsywna strona kancelarii komorniczej z panelem CMS do zarządzania treścią, licytacjami i dokumentami.',
+        creator: { '@id': `${new URL(base, Astro.site).href}#person` },
+        keywords: 'React, Vite, Express, SQLite, CMS',
+      },
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      item: {
+        '@type': 'Organization',
+        name: 'wwweavers',
+        url: 'https://wwweavers.com',
+        description: 'Niezależna agencja projektowa tworząca charakterystyczne, starannie dopracowane strony internetowe.',
+        founder: { '@id': `${new URL(base, Astro.site).href}#person` },
+      },
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      item: {
+        '@type': 'CreativeWork',
+        name: 'Low poly horror game',
+        description: 'Gra grozy o przestrzeniach liminalnych tworzona w Godot i C#.',
+        creator: { '@id': `${new URL(base, Astro.site).href}#person` },
+        keywords: 'Godot, C#, low poly, horror game, liminal spaces',
+      },
+    },
+  ],
+};
+
 ---
 
 <BaseLayout
   title="Franciszek Wawrzeń"
   description="Portfolio Franciszka Wawrzenia — creative developera zajmującego się projektowaniem cyfrowym, stronami internetowymi, grafiką 3D i tworzeniem gier."
   fontPreload={boskaFont}
+  additionalStructuredData={[projectsStructuredData]}
 >
   <main>
     <section id="hero" class="relative min-h-svh overflow-hidden bg-indigo-100">
