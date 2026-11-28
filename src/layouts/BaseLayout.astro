@@ -11,9 +11,25 @@ interface Props {
 
 const {
   title,
-  description = 'Personal portfolio',
+  description = 'Portfolio Franciszka Wawrzenia — creative developera zajmującego się projektowaniem cyfrowym, stronami internetowymi, grafiką 3D i tworzeniem gier.',
   fontPreload,
 } = Astro.props;
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const homeURL = new URL(base, Astro.site);
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Franciszek Wawrzeń',
+  url: homeURL.href,
+  email: 'mailto:franciszekwawrzen08@gmail.com',
+  jobTitle: 'Creative Developer',
+  description,
+  knowsAbout: ['Web development', 'Digital design', '3D modeling', 'Game development'],
+};
 ---
 
 <!doctype html>
@@ -22,7 +38,22 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
+    <meta name="author" content="Franciszek Wawrzeń" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content="Franciszek Wawrzeń" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
 
     {fontPreload && (
       <link
@@ -35,6 +66,7 @@ const {
     )}
 
     <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
 
   <body class="bg-white text-zinc-950 antialiased dark:bg-zinc-950 dark:text-zinc-50">
