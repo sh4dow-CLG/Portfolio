@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import doors from '../assets/renders/LiminalSpace_Doors.png';
+import tunnel from '../assets/renders/BlueTintTunnelWithGrass.png';
+
+interface Props {
+  blocks: { title: string; body: string }[];
+}
+const { blocks } = Astro.props;
+
+// Trzeci render: wystarczy zapisać plik jako src/assets/renders/CoDalej.png (lub .jpg / .webp).
+const found = import.meta.glob<ImageMetadata>('../assets/renders/CoDalej.{png,jpg,jpeg,webp}', { eager: true, import: 'default' });
+const next = Object.values(found)[0];
+
+const widths = [960, 1440, 1920];
+const sizes = '(max-aspect-ratio: 16/9) 178svh, 100vw';
+const credit = 'Render 3D mojego autorstwa';
+---
+<section class="doorway" data-doorway aria-label="O mnie na tle moich renderów">
+  <div class="doorway-stage" data-doorway-stage>
+    <figure class="doorway-layer">
+      <div class="doorway-media">
+        <div class="doorway-zoom" data-doorway-outside>
+          <Image src={doors} alt="Render 3D: samotne czarne drzwi na zielonej łące pod zachmurzonym niebem" widths={widths} sizes={sizes} format="webp" quality={82} loading="eager" />
+        </div>
+      </div>
+      <div class="doorway-text" data-doorway-text>
+        <h2>{blocks[0].title}</h2>
+        <p>{blocks[0].body}</p>
+      </div>
+      <figcaption>{credit}</figcaption>
+    </figure>
+
+    <figure class="doorway-layer doorway-inside" data-doorway-inside>
+      <div class="doorway-media">
+        <Image src={tunnel} alt="Render 3D: jasny, łukowaty korytarz porośnięty trawą" widths={widths} sizes={sizes} format="webp" quality={82} loading="eager" />
+      </div>
+      <div class="doorway-text" data-doorway-text>
+        <h2>{blocks[1].title}</h2>
+        <p>{blocks[1].body}</p>
+      </div>
+      <figcaption>{credit}</figcaption>
+    </figure>
+
+    <figure class="doorway-layer doorway-next" data-doorway-next>
+      <div class="doorway-media">
+        {next && <Image src={next} alt="Render 3D do sekcji Co dalej" widths={widths} sizes={sizes} format="webp" quality={82} />}
+      </div>
+      <div class="doorway-text" data-doorway-text>
+        <h2>{blocks[2].title}</h2>
+        <p>{blocks[2].body}</p>
+      </div>
+      <figcaption>{next ? credit : 'Tu pojawi się mój kolejny render'}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  import '../scripts/doorway';
+</script>

@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectBoxes from '../components/ProjectBoxes.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { Image } from 'astro:assets';
 import background from '../assets/background.jpg';
 import boskaFont from '../assets/fonts/Boska-Variable.woff2?url';
@@ -43,7 +44,7 @@ const projectsStructuredData = {
       position: 3,
       item: {
         '@type': 'CreativeWork',
-        name: 'Low poly horror game',
+        name: 'Gra bez tytułu',
         description: 'Gra grozy o przestrzeniach liminalnych tworzona w Godot i C#.',
         creator: { '@id': `${new URL(base, Astro.site).href}#person` },
         keywords: 'Godot, C#, low poly, horror game, liminal spaces',
@@ -79,14 +80,11 @@ const projectsStructuredData = {
       />
       <!-- Dekoracyjna warstwa nie przechwytuje kliknięć ani ruchu kursora. -->
       <div aria-hidden="true" class="hero-shade pointer-events-none absolute inset-0"></div>
-      <div class="pointer-events-none absolute inset-0 flex items-end">
-        <h1
-          id="hero-title"
-          class="hero-title absolute inset-x-0 bottom-0 z-10 flex w-full items-end justify-between gap-3
-                 font-boska leading-none font-[550] text-indigo-100 origin-bottom"
-        >
-          <span id="hero-left" class="inline-block">Franciszek</span>
-          <span id="hero-right" class="inline-block">Wawrzeń</span>
+      <div class="hero-bottom">
+        <p class="hero-role"><span>Creative developer</span><span>Strony / 3D / Gry</span></p>
+        <h1 id="hero-title" class="hero-title" aria-label="Franciszek Wawrzeń" data-living-type>
+          <span data-word aria-hidden="true">Franciszek</span>
+          <span data-word aria-hidden="true">Wawrzeń</span>
         </h1>
       </div>
     </section>
@@ -103,8 +101,8 @@ const projectsStructuredData = {
       </a>
     </section>
   </main>
-  <footer class="minimal-footer">
-    <p class="footer-signature">Franciszek Wawrzeń</p>
-    <p class="footer-meta">© {new Date().getFullYear()} All rights reserved</p>
-  </footer>
+  <SiteFooter />
+  <script>
+    import '../scripts/living-type';
+  </script>
 </BaseLayout>

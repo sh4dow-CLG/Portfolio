@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Doorway from '../components/Doorway.astro';
 
 const blocks = [
   {
@@ -9,7 +11,7 @@ const blocks = [
   },
   {
     title: 'Poza ekranem',
-    body: 'Poza programowaniem dużą część mojego życia stanowi muzyka. Od dwóch lat gram na gitarze elektrycznej, a szczególne miejsce w moich zainteresowaniach zajmują amerykański midwest emo, screamo i post-hardcore. Do moich ulubionych zespołów należą Title Fight oraz polski Tides From Nebula. Interesuję się również fotografią, estetyką liminal spaces, projektowaniem wnętrz i gram półprofesjonalnie w Valoranta.',
+    body: 'Poza programowaniem dużą część mojego życia stanowi muzyka. Od dwóch lat gram na gitarze elektrycznej, a szczególne miejsce w moich zainteresowaniach zajmują amerykański midwest emo, screamo i post-hardcore. Do moich ulubionych zespołów należą Title Fight oraz polski Tides From Nebula.',
   },
   {
     title: 'Co dalej',
@@ -23,59 +25,9 @@ const blocks = [
     <SiteHeader current="about" tone="light" />
     <header class="about-intro">
       <h1>O mnie</h1>
-      <p>Mam 18 lat i zajmuję się creative developmentem. Moje zainteresowania obejmują projektowanie cyfrowe, programowanie stron internetowych, modelowanie 3D oraz tworzenie gier. Jestem również współzałożycielem wwweavers – niezależnego studia cyfrowego, które rozwijam z dużym zaangażowaniem.</p>
+      <p data-reveal>Mam 18 lat i zajmuję się creative developmentem. Moje zainteresowania obejmują projektowanie cyfrowe, programowanie stron internetowych, modelowanie 3D oraz tworzenie gier. Jestem również współzałożycielem wwweavers – niezależnego studia cyfrowego, które rozwijam z dużym zaangażowaniem.</p>
     </header>
-    <section id="about-blocks" class="about-blocks" aria-label="Informacje o mnie">
-      {blocks.map((block) => (
-        <article class="about-block">
-          <h2>{block.title}</h2>
-          <p>{block.body}</p>
-        </article>
-      ))}
-    </section>
+    <Doorway blocks={blocks} />
   </main>
-  <footer class="minimal-footer minimal-footer-about">
-    <p class="footer-signature">Franciszek Wawrzeń</p>
-    <p class="footer-meta">© {new Date().getFullYear()} All rights reserved</p>
-  </footer>
-
-  <script>
-    import { gsap } from 'gsap';
-    import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    const motion = gsap.matchMedia();
-
-    motion.add('(prefers-reduced-motion: no-preference)', () => {
-      const sections = document.querySelectorAll<HTMLElement>('.about-intro, .about-block');
-
-      sections.forEach((section) => {
-        const title = section.querySelector<HTMLElement>('h1, h2');
-        const description = section.querySelector<HTMLElement>('p');
-        if (!title || !description) return;
-
-        // Treść pozostaje widoczna w CSS i przy wyłączonym JavaScript.
-        const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 92%',
-            end: 'bottom 8%',
-            scrub: 0.35,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        timeline
-          .fromTo(title, { opacity: 0.28, y: 12 }, { opacity: 1, y: 0, duration: 0.13, ease: 'none', immediateRender: false }, 0)
-          .fromTo(description, { opacity: 0.28, y: 8 }, { opacity: 1, y: 0, duration: 0.13, ease: 'none', immediateRender: false }, 0.04)
-          .to({}, { duration: 0.66 })
-          .to([title, description], { opacity: 0.28, y: -8, duration: 0.13, ease: 'none' });
-      });
-    });
-
-    if (import.meta.hot) {
-      import.meta.hot.dispose(() => motion.revert());
-    }
-  </script>
+  <SiteFooter tone="dark" />
 </BaseLayout>

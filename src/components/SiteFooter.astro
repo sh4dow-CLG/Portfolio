@@ -1,0 +1,14 @@
+---
+interface Props { tone?: 'light' | 'dark' }
+const { tone = 'light' } = Astro.props;
+---
+<footer class:list={['minimal-footer', { 'minimal-footer-dark': tone === 'dark' }]}>
+  <p class="footer-signature">Franciszek Wawrzeń</p>
+  <div class="footer-meta">
+    <p>© {new Date().getFullYear()} Wszelkie prawa zastrzeżone</p>
+    <p>
+      <a href="https://github.com/sh4dow-CLG" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://wwweavers.com" target="_blank" rel="noopener noreferrer">wwweavers</a>
+    </p>
+  </div>
+</footer>

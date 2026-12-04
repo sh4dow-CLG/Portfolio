@@ -1,54 +1,52 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const email = 'franciszekwawrzen08@gmail.com';
+const [user, domain] = email.split('@');
 ---
 
 <BaseLayout title="Kontakt | Franciszek Wawrzeń" description="Skontaktuj się z Franciszkiem Wawrzeniem w sprawie współpracy, realizacji strony internetowej lub kreatywnego projektu cyfrowego." pageType="ContactPage">
   <main class="contact-page">
     <SiteHeader current="contact" tone="dark" />
-    <section class="contact-stage" aria-labelledby="contact-title">
-      <div class="contact-panel">
-        <div class="contact-invitation">
-          <p class="contact-label">Kontakt</p>
-          <h1 id="contact-title">Porozmawiajmy.</h1>
-          <p>Jestem otwarty na współpracę oraz realizację nowych projektów. Zapraszam do kontaktu w sprawie potencjalnych realizacji, kreatywnych inicjatyw i wszelkich pytań dotyczących mojej pracy.</p>
-          <a href="mailto:franciszekwawrzen08@gmail.com">franciszekwawrzen08@gmail.com</a>
-        </div>
+    <section class="contact-hero" aria-labelledby="contact-title">
+      <h1 id="contact-title">Porozmawiajmy.</h1>
+      <a class="contact-email" href={`mailto:${email}`}>{user}<wbr />@{domain}</a>
+      <button class="contact-copy" type="button" data-copy={email}>Kopiuj adres</button>
+    </section>
 
-        <form class="contact-form" data-contact-form>
-          <h2>Napisz do mnie</h2>
-          <div class="contact-fields-row">
-            <label>
-              <span>Imię</span>
-              <input name="name" type="text" autocomplete="name" required />
-            </label>
-            <label>
-              <span>Adres e-mail</span>
-              <input name="email" type="email" autocomplete="email" required />
-            </label>
-          </div>
-          <label>
-            <span>Temat</span>
-            <input name="subject" type="text" required />
-          </label>
-          <label>
-            <span>Wiadomość</span>
-            <textarea name="message" rows="4" required></textarea>
-          </label>
-          <button type="submit">Wyślij wiadomość</button>
-          <p class="contact-form-note" aria-live="polite">Po wysłaniu otworzy się Twój program pocztowy.</p>
-        </form>
-      </div>
+    <section class="contact-body">
+      <p data-reveal>Jestem otwarty na współpracę oraz realizację nowych projektów. Zapraszam do kontaktu w sprawie potencjalnych realizacji, kreatywnych inicjatyw i wszelkich pytań dotyczących mojej pracy.</p>
+      <form class="contact-form" data-contact-form data-reveal>
+        <div class="contact-fields-row">
+          <label><span>Imię</span><input name="name" type="text" autocomplete="name" required /></label>
+          <label><span>Adres e-mail</span><input name="email" type="email" autocomplete="email" required /></label>
+        </div>
+        <label><span>Temat</span><input name="subject" type="text" required /></label>
+        <label><span>Wiadomość</span><textarea name="message" rows="4" required></textarea></label>
+        <button type="submit">Wyślij wiadomość</button>
+        <p class="contact-form-note">Po wysłaniu otworzy się Twój program pocztowy.</p>
+      </form>
     </section>
   </main>
-  <footer class="minimal-footer">
-    <p class="footer-signature">Franciszek Wawrzeń</p>
-    <p class="footer-meta">© {new Date().getFullYear()} All rights reserved</p>
-  </footer>
+  <SiteFooter tone="dark" />
 
   <script>
-    const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+    const copy = document.querySelector<HTMLButtonElement>('[data-copy]');
+    const address = copy?.dataset.copy ?? '';
 
+    copy?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(address);
+        copy.textContent = 'Skopiowano';
+      } catch {
+        copy.textContent = 'Nie udało się skopiować';
+      }
+      setTimeout(() => (copy.textContent = 'Kopiuj adres'), 2000);
+    });
+
+    const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
     form?.addEventListener('submit', (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;
@@ -60,7 +58,7 @@ import SiteHeader from '../components/SiteHeader.astro';
       const message = String(data.get('message') ?? '');
       const body = `${message}\n\n—\n${name}\n${email}`;
 
-      window.location.href = `mailto:franciszekwawrzen08@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
   </script>
 </BaseLayout>

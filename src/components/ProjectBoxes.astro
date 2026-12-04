@@ -1,102 +1,47 @@
 ---
+import { Image } from 'astro:assets';
+import komornik from '../assets/projects/komornik.png';
+import wwweavers from '../assets/projects/wwweavers.png';
+
 const projects = [
-  { title: 'Komornik Chorzów', stack: 'React / Vite / Express / SQLite', year: '2026', description: 'Responsywna strona kancelarii komorniczej z lekkim panelem CMS do zarządzania treścią, licytacjami i dokumentami.', href: 'https://komornik.chorzow.pl' },
-  { title: 'wwweavers', stack: 'Founder / Design Agency', year: '2026', description: 'Agencja projektowa, którą założyłem — tworzymy charakterystyczne, starannie dopracowane strony internetowe.', href: 'https://wwweavers.com' },
-  { title: 'Project ...', stack: 'Godot / C#', year: '—', description: 'Low poly horror game about liminal spaces' },
+  { title: 'Komornik Chorzów', stack: 'React / Vite / Express / SQLite', year: '2026', description: 'Responsywna strona kancelarii komorniczej z lekkim panelem CMS do zarządzania treścią, licytacjami i dokumentami.', href: 'https://komornik.chorzow.pl', image: komornik },
+  { title: 'wwweavers', stack: 'Founder / Design Agency', year: '2026', description: 'Agencja projektowa, którą założyłem — tworzymy charakterystyczne, starannie dopracowane strony internetowe.', href: 'https://wwweavers.com', image: wwweavers },
+  { title: 'Gra bez tytułu', stack: 'Godot / C#', year: 'W produkcji', description: 'Gra grozy w stylu low poly o przestrzeniach liminalnych.' },
 ];
-
-const isScrollable = projects.length > 4;
-
 ---
 <section id="Projects" class="selected-projects" aria-labelledby="selected-projects-title">
-  <div class="selected-projects-heading"><h2 id="selected-projects-title">Projekty</h2></div>
-  <div class:list={['project-list-shell', { 'project-list-shell-scrollable': isScrollable }]}>
-  <div
-    class:list={['project-list', { 'project-list-scrollable': isScrollable }]}
-    data-project-scroll={isScrollable ? '' : undefined}
-    data-lenis-prevent-wheel={isScrollable ? '' : undefined}
-    tabindex={isScrollable ? 0 : undefined}
-    aria-label={isScrollable ? 'Lista projektów — przewiń, aby zobaczyć więcej' : undefined}
-  >
+  <div class="selected-projects-heading">
+    <h2 id="selected-projects-title">Projekty</h2>
+    <span>{String(projects.length).padStart(2, '0')}</span>
+  </div>
+  <ol class="project-list">
     {projects.map((project, index) => {
       const Tag = project.href ? 'a' : 'article';
       return (
-      <Tag
-        class:list={['project-entry', { 'project-entry-link': project.href, 'project-entry-placeholder': !project.href }]}
-        href={project.href}
-        target={project.href ? '_blank' : undefined}
-        rel={project.href ? 'noopener noreferrer' : undefined}
-        tabindex={project.href ? undefined : 0}
-        aria-label={project.href ? `${project.title} — otwórz projekt w nowej karcie` : `${project.title} — miejsce na przyszły projekt`}
-      >
-        <div class="project-summary">
-          <h3>{project.title}</h3>
-          <p class="project-stack">{project.stack}</p><p class="project-year">{project.year}</p>
-          <span class:list={['project-arrow', { 'project-arrow-muted': !project.href }]} aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 25 25 7M11 7h14v14" /></svg></span>
-        </div>
-        <div class="project-description"><p>{project.description}</p><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span></div>
-      </Tag>
-    )})}
-  </div>
-  {isScrollable && (
-    <div class="project-scroll-track" aria-hidden="true">
-      <span class="project-scroll-thumb" data-project-scroll-thumb></span>
-    </div>
-  )}
-  </div>
+        <li data-reveal>
+          <Tag
+            class:list={['project-entry', { 'project-entry-link': project.href }]}
+            href={project.href}
+            target={project.href ? '_blank' : undefined}
+            rel={project.href ? 'noopener noreferrer' : undefined}
+          >
+            <span class="project-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <div class="project-text">
+              <h3>{project.title}</h3>
+              <p class="project-description">{project.description}</p>
+              <p class="project-meta"><span>{project.stack}</span><span>{project.year}</span></p>
+              {project.href && <span class="sr-only">Otwiera się w nowej karcie</span>}
+            </div>
+            {project.image ? (
+              <div class="project-media">
+                <Image src={project.image} alt={`Strona główna projektu ${project.title}`} widths={[480, 800, 1200]} sizes="(max-width: 800px) 88vw, 32vw" format="webp" />
+              </div>
+            ) : (
+              <div class="project-media project-media-empty" aria-hidden="true"><span>Wkrótce</span></div>
+            )}
+          </Tag>
+        </li>
+      );
+    })}
+  </ol>
 </section>
-
-<script>
-  const scrollLists = document.querySelectorAll<HTMLElement>('[data-project-scroll]');
-
-  scrollLists.forEach((list) => {
-    const shell = list.closest<HTMLElement>('.project-list-shell');
-    const thumb = shell?.querySelector<HTMLElement>('[data-project-scroll-thumb]');
-    const track = shell?.querySelector<HTMLElement>('.project-scroll-track');
-
-    if (!shell || !thumb || !track) return;
-
-    let targetScroll = list.scrollTop;
-    let scrollFrame = 0;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    const animateScroll = () => {
-      const distance = targetScroll - list.scrollTop;
-      if (Math.abs(distance) < .5) {
-        list.scrollTop = targetScroll;
-        scrollFrame = 0;
-        return;
-      }
-      list.scrollTop += distance * .18;
-      scrollFrame = requestAnimationFrame(animateScroll);
-    };
-
-    const updateThumb = () => {
-      const range = list.scrollHeight - list.clientHeight;
-      const progress = range > 0 ? list.scrollTop / range : 0;
-      const travel = Math.max(0, track.clientHeight - thumb.offsetHeight);
-      thumb.style.transform = `translate3d(-50%, ${progress * travel}px, 0)`;
-    };
-
-    list.addEventListener('scroll', updateThumb, { passive: true });
-    list.addEventListener('wheel', (event) => {
-      const movingDown = event.deltaY > 0;
-      const movingUp = event.deltaY < 0;
-      const canMoveDown = list.scrollTop < list.scrollHeight - list.clientHeight - 1;
-      const canMoveUp = list.scrollTop > 1;
-
-      if ((movingDown && canMoveDown) || (movingUp && canMoveUp)) {
-        event.preventDefault();
-        if (reducedMotion.matches) {
-          list.scrollTop += event.deltaY;
-        } else {
-          if (!scrollFrame) targetScroll = list.scrollTop;
-          targetScroll = Math.max(0, Math.min(list.scrollHeight - list.clientHeight, targetScroll + event.deltaY));
-          if (!scrollFrame) scrollFrame = requestAnimationFrame(animateScroll);
-        }
-      }
-    }, { passive: false });
-    window.addEventListener('resize', updateThumb, { passive: true });
-    updateThumb();
-  });
-</script>
